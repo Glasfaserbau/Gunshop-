@@ -375,6 +375,10 @@ mark{background:rgba(211,47,47,.2);color:inherit;border-radius:3px}
   .service-grid{grid-template-columns:1fr}
   .product-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .card-body{padding:10px 12px 12px}
+  .card-actions{top:8px;right:8px;gap:4px}
+  .card-actions button{width:30px;height:30px}
+  .card-actions button svg{width:14px;height:14px}
+  .card-actions button:not(.on){background:rgba(255,255,255,.85)}
   .price{font-size:1.2rem}
   .add-btn{width:34px;height:34px}
   .form,.form-grid{grid-template-columns:1fr}
