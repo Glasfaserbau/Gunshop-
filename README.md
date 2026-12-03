@@ -1,7 +1,10 @@
 # Gunshop Schweiz – Redesign
 
 Moderner, responsiver Shop-Prototyp (HTML/CSS/Vanilla JS, ohne Build-Schritt).
-Einfach `index.html` im Browser öffnen.
+Einfach `index.html` im Browser öffnen (ZIP vorher komplett entpacken, damit `css/` und `js/` daneben liegen).
+
+**Schnelltest:** `gunshop-demo.html` enthält alles in einer Datei und funktioniert per Doppelklick überall.
+Nach Änderungen an `index.html`, `css/` oder `js/` muss die Datei neu erzeugt werden.
 
 ## Features
 - **Neues Design**: dunkler Hero mit animiertem Zielfernrohr, Marken-Laufband, Dark/Light-Mode

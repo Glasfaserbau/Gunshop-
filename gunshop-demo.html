@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gunshop Schweiz – Waffen, Optik & Munition</title>
+<meta name="description" content="Gunshop Schweiz – Jagd-, Sport- und Ordonnanzwaffen, Optik, Munition und Zubehör. Mit WES-Check, Schiessstand-Reservation und Büchsenmacher-Service.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ee; --bg-alt:#ebe8e0; --surface:#ffffff; --surface-2:#f9f8f5;
+  --text:#16181a; --muted:#6a6e72; --line:#dcd8cf;
+  --accent:#d32f2f; --accent-2:#b71c1c; --olive:#5b6b3a; --gold:#c9a14a;
+  --dark:#0f1113; --dark-2:#1a1d20;
+  --radius:14px; --shadow:0 10px 30px -12px rgba(0,0,0,.25);
+  --font:"Inter",system-ui,sans-serif; --display:"Barlow Condensed","Inter",sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0d0f11; --bg-alt:#121518; --surface:#171a1e; --surface-2:#1d2126;
+  --text:#eceae4; --muted:#9aa0a6; --line:#2a2f35; --shadow:0 10px 30px -12px rgba(0,0,0,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d0f11; --bg-alt:#121518; --surface:#171a1e; --surface-2:#1d2126;
+    --text:#eceae4; --muted:#9aa0a6; --line:#2a2f35; --shadow:0 10px 30px -12px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.container{width:min(1280px,100% - 32px);margin-inline:auto}
+.muted{color:var(--muted)} .small{font-size:.85rem} .fine{font-size:.78rem;color:var(--muted);margin-top:12px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em;line-height:1}
+h2{font-size:clamp(2rem,4vw,3rem)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;transition:.2s;border:1.5px solid transparent;white-space:nowrap}
+.btn--primary{background:var(--accent);color:#fff}
+.btn--primary:hover{background:var(--accent-2);transform:translateY(-1px)}
+.btn--ghost{border-color:var(--line);background:var(--surface)}
+.btn--ghost:hover{border-color:var(--text)}
+.btn--lg{padding:16px 28px;font-size:1.05rem}
+.btn--sm{padding:8px 14px;font-size:.85rem}
+.btn--block{width:100%}
+.btn span{transition:.2s} .btn:hover span{transform:translateX(3px)}
+.icon-btn{position:relative;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;transition:.2s}
+.icon-btn:hover{background:var(--bg-alt)}
+.badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:.25s}
+.badge.on{transform:scale(1)}
+.badge.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.4)}}
+kbd{font-size:.7rem;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--muted)}
+
+/* Topbar / Header */
+.topbar{background:var(--dark);color:#cfcac0;font-size:.78rem}
+.topbar-inner{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
+.header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.25s}
+.header.scrolled{border-color:var(--line)}
+.header-inner{display:flex;align-items:center;gap:24px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.5rem;font-weight:600;letter-spacing:.04em}
+.logo b{color:var(--accent);font-weight:800}
+.logo-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--accent);color:#fff;border-radius:8px;font-size:1.1rem}
+.logo--lg{justify-content:center;font-size:2rem;margin-bottom:20px}
+.nav{display:flex;gap:4px;margin-left:12px}
+.nav a{padding:8px 12px;border-radius:8px;font-weight:600;font-size:.92rem;transition:.2s}
+.nav a:hover,.nav a.active{background:var(--bg-alt)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:4px}
+.search-trigger{display:flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:.9rem;margin-right:8px;min-width:200px}
+.search-trigger kbd{margin-left:auto}
+.menu-btn{display:none}
+
+/* Hero */
+.hero{position:relative;background:var(--dark);color:#f3efe6;overflow:hidden}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%)}
+.hero::after{content:"";position:absolute;width:700px;height:700px;right:-200px;top:-200px;background:radial-gradient(circle,rgba(211,47,47,.35),transparent 60%);pointer-events:none}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:90px 0 70px}
+.hero h1{font-size:clamp(3rem,7vw,6rem);font-weight:800;margin-bottom:20px}
+.accent{color:var(--accent);-webkit-text-stroke:0}
+.lead{font-size:1.1rem;color:var(--muted);max-width:56ch}
+.hero .lead{color:#b9b4aa}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 44px}
+.hero .btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+.hero .btn--ghost:hover{border-color:#fff}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero-stats strong{display:block;font-family:var(--display);font-size:2.5rem;line-height:1}
+.hero-stats span{font-size:.8rem;color:#8f8a80;text-transform:uppercase;letter-spacing:.08em}
+.hero-visual{position:relative;aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
+.scope{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2b3a2a,#0b0f0a 70%);box-shadow:inset 0 0 80px #000,0 0 0 14px #1d2023,0 0 0 16px #33373b,0 30px 80px -20px rgba(0,0,0,.8);overflow:hidden}
+.scope::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.015) 3px 4px)}
+.scope-ring{position:absolute;inset:22%;border:1px solid rgba(255,255,255,.18);border-radius:50%}
+.scope-ring.r2{inset:40%;border-color:rgba(211,47,47,.5)}
+.scope-cross{position:absolute;inset:0;animation:sway 6s ease-in-out infinite}
+.scope-cross::before,.scope-cross::after{content:"";position:absolute;background:#e6e2d8}
+.scope-cross::before{left:50%;top:0;bottom:0;width:1.5px;transform:translateX(-50%);background:linear-gradient(#e6e2d8 0 42%,transparent 42% 58%,#e6e2d8 58%)}
+.scope-cross::after{top:50%;left:0;right:0;height:1.5px;transform:translateY(-50%);background:linear-gradient(90deg,#e6e2d8 0 42%,transparent 42% 58%,#e6e2d8 58%)}
+.scope-dot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translate(0,0)}25%{transform:translate(4px,-3px)}50%{transform:translate(-2px,4px)}75%{transform:translate(-4px,-1px)}}
+.scope-label{position:absolute;font:600 .7rem/1 ui-monospace,monospace;color:#9fdc8f;letter-spacing:.08em}
+.scope-label.tl{top:24%;left:18%} .scope-label.br{bottom:24%;right:16%} .scope-label.bl{bottom:30%;left:14%}
+.hero-card{position:absolute;bottom:4%;left:-6%;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:16px 20px}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hc-tag{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+.hc-name{font-weight:600;margin:4px 0} .hc-price{font-family:var(--display);font-size:1.5rem}
+.marquee{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.08);padding:18px 0;overflow:hidden}
+.marquee-track{display:flex;gap:64px;width:max-content;animation:marquee 40s linear infinite;font-family:var(--display);font-size:1.4rem;letter-spacing:.12em;color:#6f6b64;text-transform:uppercase}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Sections */
+.section{padding:90px 0}
+.section--alt{background:var(--bg-alt)}
+.section--dark{background:var(--dark);color:#eee9df}
+.section--dark .eyebrow{color:var(--gold)}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+
+/* Categories */
+.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cat{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;cursor:pointer;isolation:isolate;transition:.3s}
+.cat::before{content:"";position:absolute;inset:0;background:var(--g);z-index:-2;transition:.5s}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.7));z-index:-1}
+.cat:hover::before{transform:scale(1.08)}
+.cat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.cat-ico{position:absolute;top:18px;right:18px;font-size:2.4rem;opacity:.85}
+.cat h3{font-size:1.8rem} .cat p{font-size:.85rem;opacity:.8}
+
+/* Shop */
+.shop-tools{display:flex;gap:10px}
+select{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:500}
+.filter-toggle{display:none}
+.shop-layout{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:start}
+.filters{position:sticky;top:90px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:22px}
+.filter-group h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;display:flex;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;font-weight:500;transition:.15s;background:var(--surface-2)}
+.chip:hover{border-color:var(--text)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.check{display:flex;align-items:center;gap:8px;font-size:.9rem;padding:3px 0;cursor:pointer}
+.check input{accent-color:var(--accent);width:16px;height:16px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.result-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;font-size:.9rem;color:var(--muted);flex-wrap:wrap}
+.active-filters{display:flex;gap:6px;flex-wrap:wrap}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+.card-img{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:var(--g);cursor:pointer;overflow:hidden}
+.card-img svg{width:78%;height:auto;stroke:none;fill:rgba(255,255,255,.9);filter:drop-shadow(0 8px 12px rgba(0,0,0,.35));transition:.4s}
+.card:hover .card-img svg{transform:scale(1.06) rotate(-2deg)}
+.card-tags{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-direction:column;align-items:flex-start}
+.tag{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 8px;border-radius:6px;background:#fff;color:#111}
+.tag--sale{background:var(--accent);color:#fff}
+.tag--new{background:var(--gold);color:#111}
+.card-actions{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateX(8px);transition:.25s}
+.card:hover .card-actions,.card-actions .on{opacity:1;transform:none}
+.card-actions button{width:34px;height:34px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.card-actions button svg{width:16px;height:16px}
+.card-actions button.on{background:var(--accent);color:#fff}
+.card-actions button.on svg{fill:currentColor}
+@media (hover:none){.card-actions{opacity:1;transform:none}}
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-brand{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.card-name{font-weight:600;line-height:1.3;cursor:pointer}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.75rem}
+.rating{color:var(--gold);font-size:.8rem}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.price{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.price s{font-size:.95rem;color:var(--muted);font-weight:500;margin-left:6px}
+.add-btn{width:40px;height:40px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;transition:.2s}
+.add-btn:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+.stock{font-size:.75rem;display:flex;align-items:center;gap:5px}
+.stock::before{content:"";width:7px;height:7px;border-radius:50%;background:#3fa34d}
+.stock.low::before{background:#e0a106} .stock.out::before{background:#999}
+.legal{font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:5px;text-transform:uppercase;letter-spacing:.04em}
+.legal--frei{background:#e3f1e1;color:#2a6b2f}
+.legal--vertrag{background:#fff1d6;color:#8a5a00}
+.legal--wes{background:#fde2e2;color:#a01818}
+.legal--ab{background:#2a2a2a;color:#fff}
+:root[data-theme="dark"] .legal--frei{background:#1d3320;color:#8fd697}
+:root[data-theme="dark"] .legal--vertrag{background:#3a2d10;color:#f2c56b}
+:root[data-theme="dark"] .legal--wes{background:#3d1717;color:#ff9a9a}
+:root[data-theme="dark"] .legal--ab{background:#eee;color:#111}
+.empty{padding:60px;text-align:center;color:var(--muted)}
+
+/* Finder */
+.finder{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.finder-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow);min-height:340px}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:.3s}
+.steps i.on{background:var(--accent)}
+.finder-card h3{font-size:1.8rem;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.opt{padding:18px;border:1.5px solid var(--line);border-radius:12px;text-align:left;transition:.2s;background:var(--surface-2)}
+.opt:hover{border-color:var(--accent);transform:translateY(-2px)}
+.opt b{display:block;font-size:1.4rem;margin-bottom:4px}
+.opt span{font-size:.85rem;color:var(--muted)}
+.rec{display:grid;gap:10px;margin:14px 0 20px}
+.rec-item{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.rec-item strong{font-family:var(--display);font-size:1.4rem}
+
+/* Services */
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.service{background:var(--dark-2);border:1px solid #2a2e33;border-radius:var(--radius);padding:28px;cursor:pointer;transition:.25s;display:flex;flex-direction:column;gap:12px}
+.service:hover{border-color:var(--accent);transform:translateY(-4px)}
+.service-ico{width:52px;height:52px;border-radius:12px;background:rgba(211,47,47,.15);color:var(--accent);display:grid;place-items:center;font-size:1.6rem}
+.service h3{font-size:1.5rem}
+.service p{color:#a19c92;font-size:.92rem;flex:1}
+.link{color:var(--gold);font-weight:600;font-size:.9rem}
+
+/* Ballistik */
+.ballistic{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.ballistic>*,.finder>*,.hero-inner>*{min-width:0}
+.btable-wrap{overflow-x:auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.form-grid label,.form label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.form-grid input,.form input,.form select,.form textarea{padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:.95rem;font-weight:500;font-family:inherit}
+.form-grid input:focus,.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.ballistic-chart{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+#bChart{width:100%;height:240px;stroke-width:1}
+.btable{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:12px;font-variant-numeric:tabular-nums}
+.btable th,.btable td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line)}
+.btable th:first-child,.btable td:first-child{text-align:left}
+.btable th{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+/* Reviews */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+blockquote{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;font-size:1.05rem}
+.stars{color:var(--gold);margin-bottom:10px;letter-spacing:2px}
+cite{display:block;margin-top:14px;font-size:.85rem;color:var(--muted);font-style:normal}
+
+/* Newsletter */
+.newsletter{background:var(--accent);color:#fff;padding:60px 0}
+.nl-inner{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.nl-inner p{opacity:.85;max-width:50ch;margin-top:8px}
+.nl-form{display:flex;gap:8px;background:#fff;padding:6px;border-radius:999px;min-width:min(420px,100%)}
+.nl-form input{flex:1;border:0;padding:0 16px;background:none;color:#111;outline:none;min-width:0}
+.nl-form .btn{background:var(--dark)}
+
+/* Footer */
+.footer{background:var(--dark);color:#cfcac0;padding:64px 0 24px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
+.footer h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px;color:#fff}
+.footer a:not(.logo){display:block;padding:3px 0;color:#9d988e;font-size:.92rem}
+.footer a:hover{color:#fff}
+.footer .logo{color:#fff;margin-bottom:12px}
+.footer p{margin-bottom:10px}
+.open-now{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;background:#1f2a1f;color:#8fd697}
+.open-now.closed{background:#2e1a1a;color:#ff9a9a}
+.footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #2a2e33;margin-top:48px;padding-top:20px;font-size:.8rem;color:#7d786f}
+
+/* Drawer / Modal / Overlay */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);z-index:90;transform:translateX(100%);transition:.35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.6rem}
+.drawer-body{flex:1;overflow:auto;padding:12px 20px}
+.drawer-foot{padding:18px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.line-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li-thumb{width:64px;height:64px;border-radius:10px;background:var(--g);display:grid;place-items:center}
+.li-thumb svg{width:80%;height:auto;stroke:none;fill:#fff}
+.li-name{font-weight:600;font-size:.92rem;line-height:1.3}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:6px}
+.qty button{width:28px;height:28px}
+.qty span{min-width:22px;text-align:center;font-size:.85rem}
+.li-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.li-remove{font-size:.75rem;color:var(--muted);text-decoration:underline}
+.sum-row{display:flex;justify-content:space-between;font-size:.92rem}
+.sum-row.total{font-size:1.1rem;font-weight:700}
+.ship-progress{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.ship-progress i{display:block;height:100%;background:var(--olive);transition:.4s}
+.notice{padding:12px 14px;border-radius:10px;font-size:.84rem;line-height:1.45;background:var(--surface-2);border:1px solid var(--line)}
+.notice--warn{background:#fff4e0;border-color:#f0d29a;color:#6b4800}
+:root[data-theme="dark"] .notice--warn{background:#2c2210;border-color:#5a4418;color:#f2c56b}
+.empty-cart{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-cart div{font-size:3rem;margin-bottom:10px}
+
+.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:.25s}
+.modal.on{opacity:1;pointer-events:auto}
+.modal-card{position:relative;background:var(--surface);border-radius:20px;width:min(920px,100%);max-height:90vh;overflow:auto;transform:translateY(20px) scale(.98);transition:.3s;box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+.modal.on .modal-card{transform:none}
+.modal-close{position:absolute;top:12px;right:12px;z-index:2;background:var(--surface)}
+.qv{display:grid;grid-template-columns:1fr 1fr}
+.qv-img{background:var(--g);display:grid;place-items:center;min-height:380px}
+.qv-img svg{width:70%;max-width:320px;height:auto;stroke:none;fill:#fff;filter:drop-shadow(0 12px 20px rgba(0,0,0,.4))}
+.qv-body{padding:32px;display:flex;flex-direction:column;gap:14px}
+.qv-body h2{font-size:2.2rem}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.9rem}
+.specs dt{color:var(--muted)}
+.form-wrap{padding:32px}
+.form-wrap h2{font-size:2.2rem;margin-bottom:6px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.form .full{grid-column:1/-1}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px}
+.slot{padding:10px 0;border-radius:8px;border:1px solid var(--line);font-size:.85rem;font-weight:600;background:var(--surface-2)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.slot.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.compare-table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:16px}
+.compare-table th,.compare-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.compare-table th{color:var(--muted);font-weight:500;width:140px}
+.success{text-align:center;padding:48px 32px}
+.success .big{font-size:3.5rem;color:var(--olive)}
+
+/* Search */
+.search-pal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px;opacity:0;pointer-events:none;transition:.2s}
+.search-pal.on{opacity:1;pointer-events:auto}
+.search-box{width:min(640px,100%);background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.6)}
+.search-input{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.search-input input{flex:1;border:0;background:none;font-size:1.1rem;outline:none}
+.search-results{max-height:60vh;overflow:auto;padding:8px}
+.sr{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;cursor:pointer}
+.sr:hover,.sr.sel{background:var(--bg-alt)}
+.sr .li-thumb{width:44px;height:44px}
+.sr-name{font-weight:600;font-size:.92rem}
+.sr-sub{font-size:.78rem;color:var(--muted)}
+.sr-price{margin-left:auto;font-weight:700}
+.sr-head{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:10px 10px 4px}
+mark{background:rgba(211,47,47,.2);color:inherit;border-radius:3px}
+
+/* Compare bar */
+.compare-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--dark);color:#fff;padding:12px 0;box-shadow:0 -10px 30px rgba(0,0,0,.3);animation:up .3s}
+@keyframes up{from{transform:translateY(100%)}}
+.compare-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.compare-items{display:flex;gap:8px;flex-wrap:wrap;font-size:.85rem}
+.compare-items span{background:#2a2e33;padding:6px 10px;border-radius:999px}
+.compare-bar .btn--ghost{background:transparent;color:#fff;border-color:#444}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;font-size:.9rem;z-index:120;transition:.35s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+
+/* Age gate */
+.age-gate{position:fixed;inset:0;z-index:200;background:rgba(10,12,14,.92);backdrop-filter:blur(10px);display:grid;place-items:center;padding:16px}
+.age-gate[hidden]{display:none}
+.age-card{background:var(--surface);border-radius:20px;padding:40px;max-width:460px;text-align:center}
+.age-card h2{font-size:2rem;margin-bottom:10px}
+.age-card p{color:var(--muted)}
+.age-actions{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1100px){
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .search-trigger span,.search-trigger kbd{display:none}
+  .search-trigger{min-width:0;padding:10px;border:0;background:none;margin:0}
+}
+@media (max-width:900px){
+  .nav{position:fixed;top:0;left:0;bottom:0;width:min(300px,85%);flex-direction:column;background:var(--surface);padding:80px 20px 20px;margin:0;z-index:91;transform:translateX(-100%);transition:.3s}
+  .nav.on{transform:none}
+  .nav a{font-size:1.1rem;padding:12px}
+  .menu-btn{display:grid}
+  .hero-inner,.finder,.ballistic{grid-template-columns:1fr}
+  .hero-visual{max-width:340px}
+  .hero-card{left:0}
+  .shop-layout{grid-template-columns:1fr}
+  .filters{display:none;position:static}
+  .filters.on{display:flex}
+  .filter-toggle{display:inline-flex}
+  .review-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .qv{grid-template-columns:1fr}
+  .qv-img{min-height:240px}
+}
+@media (max-width:600px){
+  .hide-sm{display:none}
+  .topbar-inner{justify-content:center}
+  .header-inner{gap:4px}
+  .header-actions{gap:0}
+  .icon-btn{width:36px;height:36px}
+  .logo{font-size:1.2rem}
+  .logo-mark{width:30px;height:30px}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .service-grid{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card-body{padding:10px 12px 12px}
+  .price{font-size:1.2rem}
+  .add-btn{width:34px;height:34px}
+  .form,.form-grid{grid-template-columns:1fr}
+  .section{padding:64px 0}
+  .hero-inner{padding:56px 0 48px}
+  .hero-stats{gap:24px}
+  .footer-grid{grid-template-columns:1fr}
+  .finder-card,.form-wrap,.qv-body{padding:22px}
+  .age-card{padding:28px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+
+<!-- Altersverifikation -->
+<div class="age-gate" id="ageGate" hidden>
+  <div class="age-card">
+    <div class="logo logo--lg"><span class="logo-mark">✚</span><span>GUNSHOP<b>SCHWEIZ</b></span></div>
+    <h2>Bist du mindestens 18 Jahre alt?</h2>
+    <p>Diese Seite enthält Waffen, Munition und Zubehör. Der Zutritt ist nur volljährigen Personen gestattet.</p>
+    <div class="age-actions">
+      <button class="btn btn--primary" id="ageYes">Ja, ich bin 18+</button>
+      <a class="btn btn--ghost" href="https://www.google.ch">Nein</a>
+    </div>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>🇨🇭 Schweizer Fachhändler seit Jahrzehnten</span>
+    <span class="hide-sm">Gratis Versand ab CHF 150.– (ohne WES-Artikel)</span>
+    <span class="hide-sm">Persönliche Beratung im Laden</span>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menü öffnen">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a href="#" class="logo" data-nav="home"><span class="logo-mark">✚</span><span>GUNSHOP<b>SCHWEIZ</b></span></a>
+
+    <nav class="nav" id="nav">
+      <a href="#shop" data-cat="all">Shop</a>
+      <a href="#shop" data-cat="jagd">Jagd</a>
+      <a href="#shop" data-cat="sport">Sport</a>
+      <a href="#shop" data-cat="optik">Optik</a>
+      <a href="#shop" data-cat="munition">Munition</a>
+      <a href="#shop" data-cat="zubehoer">Zubehör</a>
+      <a href="#services">Services</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="search-trigger" id="searchBtn" aria-label="Suche öffnen">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Suchen…</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="Design wechseln">
+        <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn" id="wishBtn" aria-label="Merkliste">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.4 1 5 3 1.6-2 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>
+        <span class="badge" id="wishCount">0</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Warenkorb">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> Neu: Herbstsaison 2026 – Drückjagd-Special</span>
+        <h1>Präzision.<br><span class="accent">Swiss Made</span> Leidenschaft.</h1>
+        <p class="lead">Jagd-, Sport- und Ordonnanzwaffen, Premium-Optik und Munition – mit Fachberatung, eigenem Büchsenmacher und WES-Abwicklung ohne Papierkrieg.</p>
+        <div class="hero-cta">
+          <a href="#shop" class="btn btn--primary btn--lg" data-cat="all">Zum Shop <span>→</span></a>
+          <a href="#finder" class="btn btn--ghost btn--lg">Kaliber-Finder</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong data-count="2400">0</strong><span>Artikel an Lager</span></div>
+          <div><strong data-count="98">0</strong><span>% zufriedene Kunden</span></div>
+          <div><strong data-count="48">0</strong><span>h Lieferzeit</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="scope">
+          <div class="scope-ring"></div>
+          <div class="scope-ring r2"></div>
+          <div class="scope-cross"></div>
+          <div class="scope-dot"></div>
+          <div class="scope-label tl">ELEV +0.3 MRAD</div>
+          <div class="scope-label br">WIND 2.1 m/s</div>
+          <div class="scope-label bl">300 m</div>
+        </div>
+        <div class="hero-card float">
+          <div class="hc-tag">Bestseller</div>
+          <div class="hc-name">Bolt-Action .308 Win</div>
+          <div class="hc-price">CHF 1'890.–</div>
+        </div>
+      </div>
+    </div>
+    <div class="marquee"><div class="marquee-track" id="brandTrack"></div></div>
+  </section>
+
+  <!-- KATEGORIEN -->
+  <section class="section" id="kategorien">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Sortiment</span><h2>Finde dein Setup</h2></div>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="section section--alt" id="shop">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Online-Shop</span><h2>Alle Produkte</h2></div>
+        <div class="shop-tools">
+          <select id="sortSel" aria-label="Sortierung">
+            <option value="pop">Beliebteste</option>
+            <option value="new">Neuheiten</option>
+            <option value="asc">Preis aufsteigend</option>
+            <option value="desc">Preis absteigend</option>
+            <option value="rating">Beste Bewertung</option>
+          </select>
+          <button class="btn btn--ghost btn--sm filter-toggle" id="filterToggle">Filter</button>
+        </div>
+      </div>
+
+      <div class="shop-layout">
+        <aside class="filters" id="filters">
+          <div class="filter-group">
+            <h4>Kategorie</h4>
+            <div class="chips" id="catChips"></div>
+          </div>
+          <div class="filter-group">
+            <h4>Rechtlicher Status</h4>
+            <label class="check"><input type="checkbox" value="frei" class="legalF"> <span class="legal legal--frei">Frei</span></label>
+            <label class="check"><input type="checkbox" value="vertrag" class="legalF"> <span class="legal legal--vertrag">Schriftl. Vertrag</span></label>
+            <label class="check"><input type="checkbox" value="wes" class="legalF"> <span class="legal legal--wes">WES-pflichtig</span></label>
+            <label class="check"><input type="checkbox" value="ab" class="legalF"> <span class="legal legal--ab">Ausnahmebew.</span></label>
+          </div>
+          <div class="filter-group">
+            <h4>Kaliber</h4>
+            <div class="chips" id="calChips"></div>
+          </div>
+          <div class="filter-group">
+            <h4>Max. Preis <span id="priceVal" class="muted"></span></h4>
+            <input type="range" id="priceRange" min="0" max="6000" step="50" value="6000">
+          </div>
+          <div class="filter-group">
+            <label class="check"><input type="checkbox" id="stockOnly"> Nur an Lager</label>
+            <label class="check"><input type="checkbox" id="saleOnly"> Nur Aktionen</label>
+          </div>
+          <button class="btn btn--ghost btn--sm btn--block" id="resetFilters">Filter zurücksetzen</button>
+        </aside>
+
+        <div>
+          <div class="result-bar"><span id="resultCount"></span><div class="active-filters" id="activeFilters"></div></div>
+          <div class="product-grid" id="productGrid"></div>
+          <div class="empty" id="emptyState" hidden>
+            <p>Keine Produkte gefunden. Passe die Filter an.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KALIBER-FINDER -->
+  <section class="section" id="finder">
+    <div class="container finder">
+      <div class="finder-copy">
+        <span class="eyebrow">Neu · Interaktiv</span>
+        <h2>Kaliber-Finder</h2>
+        <p class="lead">Drei Fragen, eine Empfehlung. Wir schlagen dir passende Kaliber und Waffen für deinen Einsatzzweck vor.</p>
+      </div>
+      <div class="finder-card" id="finderCard"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section section--dark" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Mehr als ein Shop</span><h2>Services</h2></div>
+      </div>
+      <div class="service-grid">
+        <article class="service" data-open="range">
+          <div class="service-ico">◎</div>
+          <h3>Schiessstand reservieren</h3>
+          <p>Bahn online buchen – 25 m Kurzwaffe oder 100 m Langwaffe. Mietwaffen und Munition vor Ort.</p>
+          <span class="link">Jetzt buchen →</span>
+        </article>
+        <article class="service" data-open="smith">
+          <div class="service-ico">⚙</div>
+          <h3>Büchsenmacher</h3>
+          <p>Reparatur, Montage, Einschiessen, Schaftanpassung und Service. Auftrag online erfassen.</p>
+          <span class="link">Auftrag erfassen →</span>
+        </article>
+        <article class="service" data-open="wes">
+          <div class="service-ico">§</div>
+          <h3>WES-Check</h3>
+          <p>Welche Bewilligung brauchst du? Unser Assistent führt dich durch die Anforderungen nach Waffengesetz.</p>
+          <span class="link">Check starten →</span>
+        </article>
+        <article class="service" data-open="trade">
+          <div class="service-ico">⇄</div>
+          <h3>Ankauf & Eintausch</h3>
+          <p>Deine Waffe ist uns etwas wert. Online-Schätzung anfragen und beim Neukauf anrechnen lassen.</p>
+          <span class="link">Schätzung anfragen →</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BALLISTIK -->
+  <section class="section" id="ballistik">
+    <div class="container ballistic">
+      <div>
+        <span class="eyebrow">Tool</span>
+        <h2>Ballistik-Rechner</h2>
+        <p class="lead">Vereinfachte Flugbahn-Schätzung für deine Laborierung. Ideal zum Einschiessen auf GEE.</p>
+        <div class="form-grid">
+          <label>V0 (m/s)<input type="number" id="bV0" value="820"></label>
+          <label>BC (G1)<input type="number" id="bBC" value="0.45" step="0.01"></label>
+          <label>Einschiess-Distanz (m)<input type="number" id="bZero" value="100"></label>
+          <label>Visierhöhe (cm)<input type="number" id="bSight" value="4.5" step="0.1"></label>
+        </div>
+        <p class="fine">Vereinfachtes Modell, nur als Richtwert. Für Jagd und Wettkampf immer auf dem Stand verifizieren.</p>
+      </div>
+      <div class="ballistic-chart">
+        <svg id="bChart" viewBox="0 0 600 300" preserveAspectRatio="none"></svg>
+        <div class="btable-wrap"><table class="btable" id="bTable"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Kundenstimmen</span><h2>Das sagen Schützen & Jäger</h2></div></div>
+      <div class="review-grid">
+        <blockquote><div class="stars">★★★★★</div>„Top Beratung, WES lief super unkompliziert. Büchse kam montiert und eingeschossen.“<cite>— Jäger, Kanton Bern</cite></blockquote>
+        <blockquote><div class="stars">★★★★★</div>„Endlich ein Shop, bei dem man sieht, was man für welche Waffe braucht. Der Filter ist Gold wert.“<cite>— Sportschütze, Kanton Zürich</cite></blockquote>
+        <blockquote><div class="stars">★★★★★</div>„Schiessstand online gebucht, Mietwaffe war bereit. Perfekt für Einsteiger.“<cite>— Neukunde, Kanton Luzern</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section newsletter">
+    <div class="container nl-inner">
+      <div>
+        <h2>Keine Aktion mehr verpassen</h2>
+        <p>Neuheiten, Jagd-Specials und Event-Einladungen direkt ins Postfach. 10 % Rabatt auf deine erste Bestellung.</p>
+      </div>
+      <form id="nlForm" class="nl-form">
+        <input type="email" required placeholder="deine@email.ch" aria-label="E-Mail">
+        <button class="btn btn--primary">Anmelden</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="#" class="logo"><span class="logo-mark">✚</span><span>GUNSHOP<b>SCHWEIZ</b></span></a>
+      <p class="muted">Dein Schweizer Fachgeschäft für Jagd, Sport und Sammler.</p>
+      <p class="muted small">[Adresse]<br>[PLZ Ort]<br>[Telefon] · [E-Mail]</p>
+    </div>
+    <div><h4>Shop</h4><a href="#shop">Jagd</a><a href="#shop">Sport</a><a href="#shop">Optik</a><a href="#shop">Munition</a></div>
+    <div><h4>Service</h4><a href="#services">Schiessstand</a><a href="#services">Büchsenmacher</a><a href="#services">WES-Check</a><a href="#services">Ankauf</a></div>
+    <div><h4>Öffnungszeiten</h4><p class="muted small">Di–Fr 09:00–12:00 / 13:30–18:30<br>Sa 09:00–16:00<br>So/Mo geschlossen<br><em>(Platzhalter)</em></p><div class="open-now" id="openNow"></div></div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> Gunshop Schweiz</span>
+    <span>AGB · Datenschutz · Impressum</span>
+    <span class="pay">TWINT · Visa · Mastercard · PostFinance · Rechnung</span>
+  </div>
+</footer>
+
+<!-- Drawer (Warenkorb / Merkliste) -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head"><h3 id="drawerTitle">Warenkorb</h3><button class="icon-btn" data-close aria-label="Schliessen">✕</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<!-- Modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card"><button class="icon-btn modal-close" data-close aria-label="Schliessen">✕</button><div id="modalBody"></div></div>
+</div>
+
+<!-- Suche -->
+<div class="search-pal" id="searchPal" aria-hidden="true">
+  <div class="search-box">
+    <div class="search-input"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="searchInput" placeholder="Produkt, Marke oder Kaliber suchen…" autocomplete="off"><kbd>ESC</kbd></div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- Vergleich -->
+<div class="compare-bar" id="compareBar" hidden>
+  <div class="container compare-inner">
+    <div id="compareItems" class="compare-items"></div>
+    <div><button class="btn btn--ghost btn--sm" id="compareClear">Leeren</button> <button class="btn btn--primary btn--sm" id="compareGo">Vergleichen</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* Beispieldaten – durch echten Produktkatalog ersetzen (z. B. via JSON/API aus dem Shopsystem). */
+
+const ICONS = {
+  rifle: '<svg viewBox="0 0 200 60"><path d="M4 30h22l4-6h70l6-4h44l2 4h30l12 3v5l-12 2h-34l-4 4h-20l-6 3h-14l-8 10-14 2-2-6 6-8h-18l-4 6H44l-10-6-26-1-4-4z"/><rect x="104" y="12" width="40" height="7" rx="3"/><rect x="112" y="8" width="6" height="6"/><rect x="130" y="8" width="6" height="6"/></svg>',
+  pistol: '<svg viewBox="0 0 200 140"><path d="M20 20h150l6 6v18l-6 4H92l-6 10-10 2 4 4-6 6h-8l2-12h-12l-14 60-34-2 2-14 18-46-8-6V26z"/><rect x="170" y="26" width="10" height="6" rx="2"/></svg>',
+  shotgun: '<svg viewBox="0 0 200 60"><path d="M2 32l22-2 10-6h44l4-4h112v6H86l-2 6h20l2 4h-24l-8 14-12 2-2-6 6-10H42l-12 8-26-2z"/><rect x="86" y="27" width="110" height="3"/></svg>',
+  scope: '<svg viewBox="0 0 200 70"><path d="M6 22h26l8-8h14v42H40l-8-8H6z"/><rect x="54" y="26" width="86" height="18" rx="4"/><path d="M140 14h14l8 8h32v26h-32l-8 8h-14z"/><rect x="88" y="12" width="14" height="14" rx="2"/><rect x="104" y="30" width="14" height="10" rx="2"/></svg>',
+  ammo: '<svg viewBox="0 0 200 120"><g><path d="M30 110V50c0-14 6-30 12-40 6 10 12 26 12 40v60z"/><rect x="28" y="104" width="28" height="8" rx="2"/></g><g><path d="M74 110V50c0-14 6-30 12-40 6 10 12 26 12 40v60z"/><rect x="72" y="104" width="28" height="8" rx="2"/></g><g><path d="M118 110V50c0-14 6-30 12-40 6 10 12 26 12 40v60z"/><rect x="116" y="104" width="28" height="8" rx="2"/></g><g><path d="M162 110V50c0-14 6-30 12-40 6 10 12 26 12 40v60z" opacity=".7"/></g></svg>',
+  knife: '<svg viewBox="0 0 200 60"><path d="M8 30c30-18 70-22 104-20v26H60c-20 0-40-2-52-6z"/><rect x="112" y="18" width="10" height="24" rx="2"/><path d="M122 22h64c8 0 10 6 10 8s-2 8-10 8h-64z"/></svg>',
+  binocular: '<svg viewBox="0 0 200 130"><rect x="30" y="20" width="56" height="96" rx="18"/><rect x="114" y="20" width="56" height="96" rx="18"/><rect x="82" y="40" width="36" height="22" rx="6"/><rect x="92" y="10" width="16" height="30" rx="4"/></svg>',
+  case: '<svg viewBox="0 0 200 100"><rect x="10" y="24" width="180" height="66" rx="10"/><path d="M76 24v-8a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v8h-10v-6H86v6z"/><rect x="36" y="48" width="14" height="10" rx="2" fill="rgba(0,0,0,.25)"/><rect x="150" y="48" width="14" height="10" rx="2" fill="rgba(0,0,0,.25)"/></svg>',
+  ear: '<svg viewBox="0 0 200 130"><path d="M40 70a60 60 0 0 1 120 0" fill="none" stroke="#fff" stroke-width="12"/><rect x="18" y="60" width="44" height="62" rx="18"/><rect x="138" y="60" width="44" height="62" rx="18"/></svg>'
+};
+
+const GRAD = {
+  jagd: 'linear-gradient(135deg,#3d4a2a,#1d2414)',
+  sport: 'linear-gradient(135deg,#2c3440,#12161c)',
+  optik: 'linear-gradient(135deg,#253645,#0e171f)',
+  munition: 'linear-gradient(135deg,#6b4a1e,#2a1c0b)',
+  zubehoer: 'linear-gradient(135deg,#4a3b36,#1c1614)',
+  ordonnanz: 'linear-gradient(135deg,#7a1f1f,#2a0b0b)'
+};
+
+const CATEGORIES = [
+  { id:'jagd', name:'Jagd', desc:'Repetierer, Kipplauf, Flinten', icon:'🦌' },
+  { id:'sport', name:'Sport', desc:'Pistolen, Matchgewehre', icon:'🎯' },
+  { id:'ordonnanz', name:'Ordonnanz', desc:'Stgw, Pistolen, Sammler', icon:'✚' },
+  { id:'optik', name:'Optik', desc:'Zielfernrohre, Ferngläser', icon:'🔭' },
+  { id:'munition', name:'Munition', desc:'Büchse, Flinte, Pistole', icon:'⦿' },
+  { id:'zubehoer', name:'Zubehör', desc:'Koffer, Gehörschutz, Messer', icon:'🧰' }
+];
+
+/* legal: frei | vertrag (schriftlicher Vertrag nach Art. 11 WG) | wes (Waffenerwerbsschein) | ab (Ausnahmebewilligung) | mun (Munition – Ausweis + Berechtigungsnachweis) */
+const PRODUCTS = [
+  { id:1,  name:'Precision Hunter Repetierbüchse', brand:'Sako', cat:'jagd', type:'rifle', cal:'.308 Win', price:2490, old:null, rating:4.9, reviews:42, stock:4, legal:'wes', isNew:true, pop:98,
+    specs:{ Lauflänge:'57 cm', Gewicht:'3.2 kg', Magazin:'5 Schuss', Abzug:'Einstellbar 1–2 kg', Gewinde:'M15x1' } },
+  { id:2,  name:'T3x Lite Stainless', brand:'Tikka', cat:'jagd', type:'rifle', cal:'.30-06', price:1390, old:1590, rating:4.8, reviews:87, stock:9, legal:'wes', pop:95,
+    specs:{ Lauflänge:'57 cm', Gewicht:'2.9 kg', Magazin:'3 Schuss', Schaft:'Synthetik' } },
+  { id:3,  name:'Bergstutzen Kipplauf', brand:'Blaser', cat:'jagd', type:'rifle', cal:'7x65R', price:4890, old:null, rating:5.0, reviews:12, stock:1, legal:'wes', pop:70,
+    specs:{ Lauflänge:'60 cm', Gewicht:'2.6 kg', Holzklasse:'4', System:'Kipplauf' } },
+  { id:4,  name:'Bockflinte Sporting 12/76', brand:'Beretta', cat:'jagd', type:'shotgun', cal:'12/76', price:2790, old:3190, rating:4.7, reviews:31, stock:3, legal:'wes', pop:80,
+    specs:{ Lauflänge:'76 cm', Gewicht:'3.4 kg', Chokes:'5 Wechselchokes', Abzug:'Single selektiv' } },
+  { id:5,  name:'P320 X-Five Match', brand:'Sig Sauer', cat:'sport', type:'pistol', cal:'9mm Luger', price:1490, old:null, rating:4.8, reviews:64, stock:6, legal:'wes', isNew:true, pop:92,
+    specs:{ Lauflänge:'5"', Gewicht:'1.2 kg', Magazin:'17 Schuss', Visierung:'Optic-Ready' } },
+  { id:6,  name:'Glock 17 Gen5', brand:'Glock', cat:'sport', type:'pistol', cal:'9mm Luger', price:790, old:null, rating:4.7, reviews:210, stock:14, legal:'wes', pop:99,
+    specs:{ Lauflänge:'114 mm', Gewicht:'705 g', Magazin:'17 Schuss', Abzug:'Safe Action' } },
+  { id:7,  name:'Sportpistole SP .22 LR', brand:'Walther', cat:'sport', type:'pistol', cal:'.22 LR', price:1690, old:1890, rating:4.6, reviews:18, stock:2, legal:'wes', pop:60,
+    specs:{ Lauflänge:'6"', Gewicht:'1.1 kg', Griff:'Anatomisch R', Disziplin:'ISSF 25 m' } },
+  { id:8,  name:'Stgw 90 Ziviles Halbautomat', brand:'SIG', cat:'ordonnanz', type:'rifle', cal:'5.6mm GP90', price:2950, old:null, rating:4.9, reviews:55, stock:2, legal:'ab', pop:88,
+    specs:{ Lauflänge:'528 mm', Gewicht:'4.1 kg', System:'Halbautomat', Hinweis:'Ausnahmebewilligung Art. 28c WG' } },
+  { id:9,  name:'Karabiner K31 – Sammlerzustand', brand:'W+F Bern', cat:'ordonnanz', type:'rifle', cal:'7.5x55 Swiss', price:690, old:null, rating:4.8, reviews:40, stock:5, legal:'wes', pop:75,
+    specs:{ Baujahr:'1942', Zustand:'Sehr gut', Lauf:'Spiegelblank', Nummerngleich:'Ja' } },
+  { id:10, name:'Z8i 2.3–18x56 P', brand:'Swarovski', cat:'optik', type:'scope', cal:'–', price:3190, old:null, rating:5.0, reviews:29, stock:3, legal:'frei', pop:85,
+    specs:{ Vergrösserung:'2.3–18x', Objektiv:'56 mm', Absehen:'4A-I', Tubus:'30 mm' } },
+  { id:11, name:'Amplus 6 2.5–15x50i', brand:'Leica', cat:'optik', type:'scope', cal:'–', price:1390, old:1590, rating:4.8, reviews:44, stock:7, legal:'frei', pop:82,
+    specs:{ Vergrösserung:'2.5–15x', Objektiv:'50 mm', Absehen:'L-4a', Tubus:'30 mm' } },
+  { id:12, name:'Fernglas EL Range 10x42', brand:'Swarovski', cat:'optik', type:'binocular', cal:'–', price:3290, old:null, rating:4.9, reviews:21, stock:2, legal:'frei', isNew:true, pop:65,
+    specs:{ Vergrösserung:'10x', Objektiv:'42 mm', Messbereich:'10–1375 m', Gewicht:'930 g' } },
+  { id:13, name:'GP11 Ordonnanzmunition (480 Stk.)', brand:'RUAG', cat:'munition', type:'ammo', cal:'7.5x55 Swiss', price:360, old:null, rating:4.9, reviews:130, stock:40, legal:'mun', pop:90,
+    specs:{ Geschoss:'FMJ 11.3 g', Verpackung:'480 Schuss', Einsatz:'Feldschiessen / Training' } },
+  { id:14, name:'Evolution Jagdmunition (20 Stk.)', brand:'RWS', cat:'munition', type:'ammo', cal:'.308 Win', price:79, old:89, rating:4.8, reviews:95, stock:60, legal:'mun', pop:86,
+    specs:{ Geschoss:'11.9 g Teilzerleger', V0:'800 m/s', Verpackung:'20 Schuss' } },
+  { id:15, name:'Pistolenmunition FMJ (50 Stk.)', brand:'Geco', cat:'munition', type:'ammo', cal:'9mm Luger', price:22, old:null, rating:4.6, reviews:310, stock:200, legal:'mun', pop:97,
+    specs:{ Geschoss:'124 gr FMJ', Verpackung:'50 Schuss', Einsatz:'Training' } },
+  { id:16, name:'GP90 Munition (500 Stk.)', brand:'RUAG', cat:'munition', type:'ammo', cal:'5.6mm GP90', price:390, old:null, rating:4.8, reviews:76, stock:25, legal:'mun', pop:84,
+    specs:{ Geschoss:'FMJ 4.1 g', Verpackung:'500 Schuss', Einsatz:'Obligatorisch / Feldschiessen' } },
+  { id:17, name:'Flintenpatronen Trap 24 g (25 Stk.)', brand:'Fiocchi', cat:'munition', type:'ammo', cal:'12/70', price:12, old:null, rating:4.5, reviews:58, stock:80, legal:'mun', pop:68,
+    specs:{ Schrot:'7.5 / 2.4 mm', Vorlage:'24 g', Verpackung:'25 Stk.' } },
+  { id:18, name:'Waffenkoffer Hardcase 130 cm', brand:'Peli', cat:'zubehoer', type:'case', cal:'–', price:390, old:null, rating:4.9, reviews:66, stock:8, legal:'frei', pop:72,
+    specs:{ Länge:'130 cm', Schutzklasse:'IP67', Rollen:'Ja', Schloss:'TSA-kompatibel' } },
+  { id:19, name:'Aktiver Gehörschutz Sport', brand:'Peltor', cat:'zubehoer', type:'ear', cal:'–', price:149, old:179, rating:4.7, reviews:140, stock:22, legal:'frei', pop:88,
+    specs:{ Dämmung:'SNR 26 dB', Batterie:'2x AAA', Anschluss:'3.5 mm AUX' } },
+  { id:20, name:'Jagdmesser Feststehend', brand:'Victorinox', cat:'zubehoer', type:'knife', cal:'–', price:119, old:null, rating:4.8, reviews:73, stock:15, legal:'frei', isNew:true, pop:74,
+    specs:{ Klinge:'11 cm, rostfrei', Griff:'Nussbaum', Scheide:'Leder' } },
+  { id:21, name:'Repetierbüchse Linksschaft', brand:'Mauser', cat:'jagd', type:'rifle', cal:'8x57 IS', price:1990, old:null, rating:4.6, reviews:9, stock:0, legal:'wes', pop:40,
+    specs:{ Lauflänge:'56 cm', Gewicht:'3.1 kg', Schaft:'Nussbaum links' } },
+  { id:22, name:'Luftgewehr Match 10 m', brand:'Feinwerkbau', cat:'sport', type:'rifle', cal:'4.5 mm', price:2890, old:null, rating:4.9, reviews:15, stock:2, legal:'vertrag', pop:58,
+    specs:{ Energie:'< 7.5 J', Gewicht:'5.0 kg', Disziplin:'ISSF 10 m', System:'Pressluft' } }
+];
+
+const LEGAL_INFO = {
+  frei:    { label:'Frei', cls:'frei', text:'Frei verkäuflich ab 18 Jahren.' },
+  vertrag: { label:'Schriftl. Vertrag', cls:'vertrag', text:'Erwerb mit schriftlichem Vertrag und amtlichem Ausweis (Art. 11 WG).' },
+  wes:     { label:'WES', cls:'wes', text:'Waffenerwerbsschein (WES) erforderlich. Original-WES muss vor Auslieferung bei uns vorliegen.' },
+  ab:      { label:'Ausnahmebew.', cls:'ab', text:'Ausnahmebewilligung des Kantons erforderlich (z. B. Art. 28c WG).' },
+  mun:     { label:'Munition', cls:'vertrag', text:'Munition: amtlicher Ausweis und Nachweis der Erwerbsberechtigung für die entsprechende Waffe.' }
+};
+
+const BRANDS = ['Sako','Tikka','Blaser','Beretta','Sig Sauer','Glock','Walther','Swarovski','Leica','RWS','RUAG','Victorinox','Peltor','Feinwerkbau','Mauser','Fiocchi','Peli','Geco'];
+
+/* Öffnungszeiten – Platzhalter: [Wochentag 0=So] => [[von,bis],...] in Minuten */
+const HOURS = { 0:[], 1:[], 2:[[540,720],[810,1110]], 3:[[540,720],[810,1110]], 4:[[540,720],[810,1110]], 5:[[540,720],[810,1110]], 6:[[540,960]] };
+
+</script>
+<script>
+(() => {
+'use strict';
+
+/* ---------- Helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const chf = n => 'CHF ' + n.toLocaleString('de-CH', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).replace(/,/g, "'") + (n % 1 ? '' : '.–');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('gs_' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('gs_' + k, JSON.stringify(v)); } catch {} }
+};
+const byId = id => PRODUCTS.find(p => p.id === id);
+const stars = r => '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r));
+const legalBadge = l => `<span class="legal legal--${LEGAL_INFO[l].cls}" title="${esc(LEGAL_INFO[l].text)}">${LEGAL_INFO[l].label}</span>`;
+const thumb = p => `<div class="li-thumb" style="--g:${GRAD[p.cat]}">${ICONS[p.type]}</div>`;
+
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2400);
+}
+
+/* ---------- State ---------- */
+const state = {
+  cart: store.get('cart', []),          // [{id, qty}]
+  wish: store.get('wish', []),          // [id]
+  compare: [],
+  promo: store.get('promo', null),
+  f: { cat: 'all', cal: null, legal: [], max: 6000, stock: false, sale: false, sort: 'pop' }
+};
+
+/* ---------- Age gate ---------- */
+if (!store.get('age', false)) {
+  $('#ageGate').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+$('#ageYes').onclick = () => { store.set('age', true); $('#ageGate').hidden = true; document.body.style.overflow = ''; };
+
+/* ---------- Theme ---------- */
+const savedTheme = store.get('theme', null);
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+$('#themeBtn').onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next; store.set('theme', next);
+};
+
+/* ---------- Header ---------- */
+addEventListener('scroll', () => $('#header').classList.toggle('scrolled', scrollY > 10), { passive: true });
+$('#menuBtn').onclick = () => { $('#nav').classList.add('on'); overlay(true, () => $('#nav').classList.remove('on')); };
+$$('#nav a').forEach(a => a.addEventListener('click', () => { $('#nav').classList.remove('on'); overlay(false); }));
+$('#year').textContent = new Date().getFullYear();
+
+/* ---------- Hero ---------- */
+$('#brandTrack').innerHTML = [...BRANDS, ...BRANDS].map(b => `<span>${b}</span>`).join('');
+const counterIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, end = +el.dataset.count, t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))).toLocaleString('de-CH').replace(/,/g, "'"); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); counterIO.unobserve(el);
+}));
+$$('[data-count]').forEach(el => counterIO.observe(el));
+
+/* ---------- Kategorien ---------- */
+$('#catGrid').innerHTML = CATEGORIES.filter(c => c.id !== 'ordonnanz' || true).slice(0, 5).map(c => `
+  <div class="cat reveal" style="--g:${GRAD[c.id]}" data-cat="${c.id}">
+    <span class="cat-ico">${c.icon}</span>
+    <h3>${c.name}</h3><p>${c.desc} · ${PRODUCTS.filter(p => p.cat === c.id).length} Artikel</p>
+  </div>`).join('');
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-cat]');
+  if (!c) return;
+  e.preventDefault();
+  if ($('#drawer').classList.contains('on') || $('#nav').classList.contains('on')) closeAll();
+  state.f.cat = c.dataset.cat; state.f.cal = null;
+  renderChips(); renderProducts();
+  $('#shop').scrollIntoView({ behavior: 'smooth' });
+});
+
+/* ---------- Filter ---------- */
+function renderChips() {
+  $('#catChips').innerHTML = [{ id: 'all', name: 'Alle' }, ...CATEGORIES].map(c =>
+    `<button class="chip ${state.f.cat === c.id ? 'on' : ''}" data-fcat="${c.id}">${c.name}</button>`).join('');
+  const cals = [...new Set(PRODUCTS.filter(p => p.cal !== '–' && (state.f.cat === 'all' || p.cat === state.f.cat)).map(p => p.cal))].sort();
+  $('#calChips').innerHTML = cals.map(c => `<button class="chip ${state.f.cal === c ? 'on' : ''}" data-fcal="${esc(c)}">${esc(c)}</button>`).join('') || '<span class="muted small">–</span>';
+  $$('#nav a').forEach(a => a.classList.toggle('active', a.dataset.cat === state.f.cat && state.f.cat !== 'all'));
+}
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('[data-fcat],[data-fcal]'); if (!b) return;
+  if (b.dataset.fcat) { state.f.cat = b.dataset.fcat; state.f.cal = null; }
+  else state.f.cal = state.f.cal === b.dataset.fcal ? null : b.dataset.fcal;
+  renderChips(); renderProducts();
+});
+$$('.legalF').forEach(i => i.onchange = () => { state.f.legal = $$('.legalF:checked').map(x => x.value); renderProducts(); });
+$('#priceRange').oninput = e => { state.f.max = +e.target.value; renderProducts(); };
+$('#stockOnly').onchange = e => { state.f.stock = e.target.checked; renderProducts(); };
+$('#saleOnly').onchange = e => { state.f.sale = e.target.checked; renderProducts(); };
+$('#sortSel').onchange = e => { state.f.sort = e.target.value; renderProducts(); };
+$('#filterToggle').onclick = () => $('#filters').classList.toggle('on');
+$('#resetFilters').onclick = resetFilters;
+function resetFilters() {
+  Object.assign(state.f, { cat: 'all', cal: null, legal: [], max: 6000, stock: false, sale: false });
+  $$('.legalF').forEach(i => i.checked = false);
+  $('#priceRange').value = 6000; $('#stockOnly').checked = $('#saleOnly').checked = false;
+  renderChips(); renderProducts();
+}
+
+function filtered() {
+  const f = state.f;
+  let list = PRODUCTS.filter(p =>
+    (f.cat === 'all' || p.cat === f.cat) &&
+    (!f.cal || p.cal === f.cal) &&
+    (!f.legal.length || f.legal.includes(p.legal === 'mun' ? 'vertrag' : p.legal)) &&
+    p.price <= f.max && (!f.stock || p.stock > 0) && (!f.sale || p.old));
+  const s = { pop: (a, b) => b.pop - a.pop, new: (a, b) => (b.isNew|0) - (a.isNew|0) || b.id - a.id,
+    asc: (a, b) => a.price - b.price, desc: (a, b) => b.price - a.price, rating: (a, b) => b.rating - a.rating };
+  return list.sort(s[f.sort]);
+}
+
+/* ---------- Produkte ---------- */
+const heart = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.4 1 5 3 1.6-2 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+const eye = '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const cmp = '<svg viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M3 8h5M16 16h5"/></svg>';
+const plus = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+
+function stockLabel(p) {
+  if (p.stock === 0) return '<span class="stock out">Auf Bestellung</span>';
+  if (p.stock <= 3) return `<span class="stock low">Nur noch ${p.stock}</span>`;
+  return '<span class="stock">An Lager</span>';
+}
+
+function card(p, i) {
+  const off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+  return `<article class="card" style="animation-delay:${Math.min(i, 12) * 35}ms" data-id="${p.id}">
+    <div class="card-img" style="--g:${GRAD[p.cat]}" data-qv="${p.id}">
+      ${ICONS[p.type]}
+      <div class="card-tags">${off ? `<span class="tag tag--sale">−${off}%</span>` : ''}${p.isNew ? '<span class="tag tag--new">Neu</span>' : ''}</div>
+    </div>
+    <div class="card-actions">
+      <button data-wish="${p.id}" class="${state.wish.includes(p.id) ? 'on' : ''}" aria-label="Merken">${heart}</button>
+      <button data-qv="${p.id}" aria-label="Schnellansicht">${eye}</button>
+      <button data-cmp="${p.id}" class="${state.compare.includes(p.id) ? 'on' : ''}" aria-label="Vergleichen">${cmp}</button>
+    </div>
+    <div class="card-body">
+      <span class="card-brand">${esc(p.brand)}</span>
+      <span class="card-name" data-qv="${p.id}">${esc(p.name)}</span>
+      <div class="card-meta"><span class="rating">${stars(p.rating)}</span><span class="muted">(${p.reviews})</span></div>
+      <div class="card-meta">${legalBadge(p.legal)}${p.cal !== '–' ? `<span class="muted">${esc(p.cal)}</span>` : ''}</div>
+      ${stockLabel(p)}
+      <div class="card-foot">
+        <span class="price">${chf(p.price)}${p.old ? `<s>${chf(p.old)}</s>` : ''}</span>
+        <button class="add-btn" data-add="${p.id}" aria-label="In den Warenkorb">${plus}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderProducts() {
+  const list = filtered();
+  $('#productGrid').innerHTML = list.map(card).join('');
+  $('#emptyState').hidden = list.length > 0;
+  $('#resultCount').textContent = `${list.length} Produkt${list.length === 1 ? '' : 'e'}`;
+  $('#priceVal').textContent = state.f.max >= 6000 ? 'alle' : chf(state.f.max);
+  const af = [];
+  if (state.f.cat !== 'all') af.push(CATEGORIES.find(c => c.id === state.f.cat).name);
+  if (state.f.cal) af.push(state.f.cal);
+  state.f.legal.forEach(l => af.push(LEGAL_INFO[l].label));
+  $('#activeFilters').innerHTML = af.map(a => `<span class="chip on">${esc(a)}</span>`).join('');
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-add],[data-wish],[data-qv],[data-cmp]');
+  if (!t) return;
+  if (t.dataset.add) addToCart(+t.dataset.add);
+  else if (t.dataset.wish) toggleWish(+t.dataset.wish, t);
+  else if (t.dataset.cmp) toggleCompare(+t.dataset.cmp, t);
+  else if (t.dataset.qv) quickView(+t.dataset.qv);
+});
+
+/* ---------- Merkliste ---------- */
+function toggleWish(id, btn) {
+  const i = state.wish.indexOf(id);
+  if (i > -1) state.wish.splice(i, 1); else { state.wish.push(id); toast('❤ Zur Merkliste hinzugefügt'); }
+  store.set('wish', state.wish);
+  $$(`[data-wish="${id}"]`).forEach(b => b.classList.toggle('on', state.wish.includes(id)));
+  updateBadges();
+  if ($('#drawer').dataset.mode === 'wish') renderWish();
+}
+
+/* ---------- Vergleich ---------- */
+function toggleCompare(id) {
+  const i = state.compare.indexOf(id);
+  if (i > -1) state.compare.splice(i, 1);
+  else { if (state.compare.length >= 3) return toast('Maximal 3 Produkte vergleichen'); state.compare.push(id); }
+  $$(`[data-cmp="${id}"]`).forEach(b => b.classList.toggle('on', state.compare.includes(id)));
+  renderCompareBar();
+}
+function renderCompareBar() {
+  $('#compareBar').hidden = !state.compare.length;
+  $('#compareItems').innerHTML = `<b style="padding:6px 4px">Vergleich (${state.compare.length}/3):</b>` + state.compare.map(id => `<span>${esc(byId(id).name)}</span>`).join('');
+}
+$('#compareClear').onclick = () => { state.compare = []; renderCompareBar(); renderProducts(); };
+$('#compareGo').onclick = () => {
+  if (state.compare.length < 2) return toast('Wähle mindestens 2 Produkte');
+  const ps = state.compare.map(byId);
+  const keys = [...new Set(ps.flatMap(p => Object.keys(p.specs)))];
+  const row = (label, fn) => `<tr><th>${label}</th>${ps.map(p => `<td>${fn(p)}</td>`).join('')}</tr>`;
+  openModal(`<div class="form-wrap"><span class="eyebrow">Vergleich</span><h2>Produkte vergleichen</h2>
+    <div style="overflow:auto"><table class="compare-table">
+      <tr><th></th>${ps.map(p => `<td>${thumb(p)}<b style="display:block;margin-top:8px">${esc(p.name)}</b></td>`).join('')}</tr>
+      ${row('Preis', p => `<b>${chf(p.price)}</b>`)}
+      ${row('Marke', p => esc(p.brand))}
+      ${row('Kaliber', p => esc(p.cal))}
+      ${row('Bewertung', p => `<span class="rating">${stars(p.rating)}</span> ${p.rating}`)}
+      ${row('Bewilligung', p => legalBadge(p.legal))}
+      ${keys.map(k => row(esc(k), p => esc(p.specs[k] || '–'))).join('')}
+      ${row('', p => `<button class="btn btn--primary btn--sm" data-add="${p.id}">In den Warenkorb</button>`)}
+    </table></div></div>`);
+};
+
+/* ---------- Schnellansicht ---------- */
+function quickView(id) {
+  const p = byId(id);
+  const related = PRODUCTS.filter(x => x.id !== id && (x.cal === p.cal && p.cal !== '–' || x.cat === p.cat)).slice(0, 3);
+  openModal(`<div class="qv">
+    <div class="qv-img" style="--g:${GRAD[p.cat]}">${ICONS[p.type]}</div>
+    <div class="qv-body">
+      <span class="card-brand">${esc(p.brand)}</span>
+      <h2>${esc(p.name)}</h2>
+      <div class="card-meta"><span class="rating">${stars(p.rating)}</span><span class="muted">${p.rating} · ${p.reviews} Bewertungen</span></div>
+      <div class="price">${chf(p.price)}${p.old ? `<s>${chf(p.old)}</s>` : ''}</div>
+      ${stockLabel(p)}
+      <div class="notice ${p.legal !== 'frei' ? 'notice--warn' : ''}">${legalBadge(p.legal)} ${esc(LEGAL_INFO[p.legal].text)}</div>
+      <dl class="specs">${p.cal !== '–' ? `<dt>Kaliber</dt><dd>${esc(p.cal)}</dd>` : ''}${Object.entries(p.specs).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn--primary" data-add="${p.id}">In den Warenkorb ${plus}</button>
+        <button class="btn btn--ghost" data-wish="${p.id}">${state.wish.includes(p.id) ? '♥ Gemerkt' : '♡ Merken'}</button>
+      </div>
+      ${related.length ? `<div><div class="sr-head" style="padding-left:0">Passt dazu</div>${related.map(r => `<div class="sr" data-qv="${r.id}">${thumb(r)}<div><div class="sr-name">${esc(r.name)}</div><div class="sr-sub">${esc(r.brand)} · ${esc(r.cal)}</div></div><span class="sr-price">${chf(r.price)}</span></div>`).join('')}</div>` : ''}
+    </div></div>`);
+}
+
+/* ---------- Overlay / Modal / Drawer ---------- */
+let overlayClose = null;
+function overlay(on, onClose) {
+  $('#overlay').classList.toggle('on', on);
+  overlayClose = on ? onClose : null;
+  document.body.style.overflow = on ? 'hidden' : '';
+}
+$('#overlay').onclick = () => closeAll();
+function closeAll() {
+  $('#modal').classList.remove('on'); $('#drawer').classList.remove('on'); $('#nav').classList.remove('on');
+  $('#searchPal').classList.remove('on');
+  $('#drawer').dataset.mode = '';
+  if (overlayClose) overlayClose();
+  overlay(false);
+}
+function openModal(html) {
+  $('#drawer').classList.remove('on');
+  $('#modalBody').innerHTML = html;
+  $('#modal').classList.add('on'); overlay(true);
+  $('#modal .modal-card').scrollTop = 0;
+}
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.closest('[data-close]')) closeAll(); });
+$('#drawer').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeAll(); });
+
+/* ---------- Warenkorb ---------- */
+const FREE_SHIP = 150;
+const PROMOS = { WILLKOMMEN10: 0.10, JAGD26: 0.05 };
+
+function addToCart(id) {
+  const p = byId(id);
+  const it = state.cart.find(i => i.id === id);
+  if (it) it.qty++; else state.cart.push({ id, qty: 1 });
+  saveCart();
+  toast(`✓ ${p.name} im Warenkorb`);
+  const b = $('#cartCount'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+}
+function saveCart() { store.set('cart', state.cart); updateBadges(); if ($('#drawer').dataset.mode === 'cart') renderCart(); }
+function totals() {
+  const sub = state.cart.reduce((s, i) => s + byId(i.id).price * i.qty, 0);
+  const disc = state.promo ? Math.round(sub * PROMOS[state.promo] * 20) / 20 : 0;
+  const shipItems = state.cart.filter(i => !['wes', 'ab'].includes(byId(i.id).legal));
+  const ship = !state.cart.length || sub - disc >= FREE_SHIP ? 0 : 9.9;
+  return { sub, disc, ship, total: sub - disc + ship, shipItems };
+}
+function updateBadges() {
+  const n = state.cart.reduce((s, i) => s + i.qty, 0);
+  $('#cartCount').textContent = n; $('#cartCount').classList.toggle('on', n > 0);
+  $('#wishCount').textContent = state.wish.length; $('#wishCount').classList.toggle('on', state.wish.length > 0);
+}
+function openDrawer(mode) {
+  $('#modal').classList.remove('on');
+  $('#drawer').dataset.mode = mode;
+  mode === 'cart' ? renderCart() : renderWish();
+  $('#drawer').classList.add('on'); overlay(true);
+}
+$('#cartBtn').onclick = () => openDrawer('cart');
+$('#wishBtn').onclick = () => openDrawer('wish');
+
+function renderCart() {
+  $('#drawerTitle').textContent = 'Warenkorb';
+  if (!state.cart.length) {
+    $('#drawerBody').innerHTML = '<div class="empty-cart"><div>🛒</div><p>Dein Warenkorb ist leer.</p></div>';
+    $('#drawerFoot').innerHTML = '<a href="#shop" class="btn btn--primary btn--block" data-cat="all">Weiter einkaufen</a>';
+    return;
+  }
+  const t = totals();
+  const needs = [...new Set(state.cart.map(i => byId(i.id).legal).filter(l => l !== 'frei'))];
+  $('#drawerBody').innerHTML = state.cart.map(i => { const p = byId(i.id); return `
+    <div class="line-item">${thumb(p)}
+      <div><div class="li-name">${esc(p.name)}</div><div class="card-meta" style="margin-top:4px">${legalBadge(p.legal)}</div>
+        <div class="qty"><button data-q="${p.id}" data-d="-1">−</button><span>${i.qty}</span><button data-q="${p.id}" data-d="1">+</button></div></div>
+      <div class="li-right"><b>${chf(p.price * i.qty)}</b><button class="li-remove" data-rm="${p.id}">Entfernen</button></div>
+    </div>`; }).join('') +
+    (needs.length ? `<div class="notice notice--warn" style="margin-top:14px"><b>Bewilligungen erforderlich:</b><br>${needs.map(l => `• ${esc(LEGAL_INFO[l].text)}`).join('<br>')}</div>` : '');
+  const left = FREE_SHIP - (t.sub - t.disc);
+  $('#drawerFoot').innerHTML = `
+    <div class="small">${left > 0 ? `Noch <b>${chf(left)}</b> bis zum Gratisversand` : '🎉 Du erhältst <b>Gratisversand</b>'}</div>
+    <div class="ship-progress"><i style="width:${Math.min(100, (t.sub - t.disc) / FREE_SHIP * 100)}%"></i></div>
+    <form id="promoForm" style="display:flex;gap:6px"><input class="search-trigger" style="flex:1;margin:0;color:var(--text);min-width:0" placeholder="Gutscheincode" value="${state.promo || ''}" id="promoIn"><button class="btn btn--ghost btn--sm">Einlösen</button></form>
+    <div class="sum-row"><span>Zwischensumme</span><span>${chf(t.sub)}</span></div>
+    ${t.disc ? `<div class="sum-row" style="color:var(--olive)"><span>Rabatt (${state.promo})</span><span>−${chf(t.disc)}</span></div>` : ''}
+    <div class="sum-row"><span>Versand</span><span>${t.ship ? chf(t.ship) : 'Gratis'}</span></div>
+    <div class="sum-row total"><span>Total inkl. MWST</span><span>${chf(t.total)}</span></div>
+    <button class="btn btn--primary btn--block btn--lg" id="checkoutBtn">Zur Kasse <span>→</span></button>`;
+  $('#promoForm').onsubmit = e => {
+    e.preventDefault();
+    const c = $('#promoIn').value.trim().toUpperCase();
+    if (!c) { state.promo = null; } else if (PROMOS[c]) { state.promo = c; toast(`Gutschein ${c} aktiviert`); } else { toast('Ungültiger Gutscheincode'); return; }
+    store.set('promo', state.promo); renderCart();
+  };
+  $('#checkoutBtn').onclick = checkout;
+}
+$('#drawerBody').addEventListener('click', e => {
+  const q = e.target.closest('[data-q]'), rm = e.target.closest('[data-rm]');
+  if (q) { const it = state.cart.find(i => i.id === +q.dataset.q); it.qty += +q.dataset.d; if (it.qty < 1) state.cart = state.cart.filter(i => i !== it); saveCart(); }
+  if (rm) { state.cart = state.cart.filter(i => i.id !== +rm.dataset.rm); saveCart(); }
+});
+
+function renderWish() {
+  $('#drawerTitle').textContent = 'Merkliste';
+  $('#drawerBody').innerHTML = state.wish.length ? state.wish.map(id => { const p = byId(id); return `
+    <div class="line-item">${thumb(p)}<div><div class="li-name">${esc(p.name)}</div><div class="small muted">${chf(p.price)}</div></div>
+    <div class="li-right"><button class="btn btn--primary btn--sm" data-add="${p.id}">+ Korb</button><button class="li-remove" data-wish="${p.id}">Entfernen</button></div></div>`; }).join('')
+    : '<div class="empty-cart"><div>♡</div><p>Noch nichts gemerkt.</p></div>';
+  $('#drawerFoot').innerHTML = state.wish.length ? '<button class="btn btn--ghost btn--block" id="shareWish">Merkliste teilen</button>' : '';
+  const sw = $('#shareWish');
+  if (sw) sw.onclick = () => {
+    const txt = 'Meine Merkliste bei Gunshop Schweiz:\n' + state.wish.map(id => `• ${byId(id).name} – ${chf(byId(id).price)}`).join('\n');
+    navigator.clipboard?.writeText(txt).then(() => toast('Merkliste kopiert'), () => toast('Kopieren nicht möglich'));
+  };
+}
+
+/* ---------- Checkout ---------- */
+function checkout() {
+  const t = totals();
+  const hasWes = state.cart.some(i => ['wes', 'ab'].includes(byId(i.id).legal));
+  openModal(`<div class="form-wrap"><span class="eyebrow">Checkout</span><h2>Bestellung abschliessen</h2>
+    <p class="muted">Total ${chf(t.total)} · ${state.cart.reduce((s, i) => s + i.qty, 0)} Artikel</p>
+    ${hasWes ? '<div class="notice notice--warn" style="margin-top:14px">Dein Warenkorb enthält bewilligungspflichtige Waffen. Bitte sende uns den <b>Original-WES</b> bzw. die Ausnahmebewilligung per Post oder bring ihn bei Abholung mit. Wir reservieren die Ware für 30 Tage.</div>' : ''}
+    <form class="form" id="coForm">
+      <label>Vorname<input required autocomplete="given-name"></label>
+      <label>Nachname<input required autocomplete="family-name"></label>
+      <label class="full">E-Mail<input type="email" required autocomplete="email"></label>
+      <label class="full">Strasse / Nr.<input required autocomplete="street-address"></label>
+      <label>PLZ<input required pattern="[0-9]{4}" inputmode="numeric" placeholder="8000"></label>
+      <label>Ort<input required></label>
+      <label>Lieferart<select required><option>Versand (Post)</option><option>Abholung im Laden</option></select></label>
+      <label>Zahlung<select required><option>TWINT</option><option>Kreditkarte</option><option>PostFinance</option><option>Rechnung</option><option>Vorauskasse</option></select></label>
+      <label class="full check"><input type="checkbox" required> Ich bestätige, dass ich volljährig bin und die AGB sowie die waffenrechtlichen Bestimmungen akzeptiere.</label>
+      <button class="btn btn--primary btn--lg full">Zahlungspflichtig bestellen · ${chf(t.total)}</button>
+      <p class="fine full">Demo – es wird keine echte Bestellung ausgelöst.</p>
+    </form></div>`);
+  $('#coForm').onsubmit = e => {
+    e.preventDefault();
+    const nr = 'GS-' + Date.now().toString().slice(-6);
+    state.cart = []; state.promo = null; store.set('promo', null); saveCart();
+    $('#modalBody').innerHTML = `<div class="success"><div class="big">✓</div><h2>Danke für deine Bestellung!</h2><p class="muted">Bestellnummer <b>${nr}</b>. Eine Bestätigung ist unterwegs.${hasWes ? ' Wir melden uns, sobald dein WES eingetroffen ist.' : ''}</p><button class="btn btn--primary" data-close style="margin-top:20px">Weiter</button></div>`;
+  };
+}
+
+/* ---------- Suche (Command-Palette) ---------- */
+let sel = 0, results = [];
+function openSearch() { $('#searchPal').classList.add('on'); document.body.style.overflow = 'hidden'; $('#searchInput').value = ''; runSearch(''); setTimeout(() => $('#searchInput').focus(), 50); }
+function closeSearch() { $('#searchPal').classList.remove('on'); document.body.style.overflow = ''; }
+$('#searchBtn').onclick = openSearch;
+$('#searchPal').onclick = e => { if (e.target.id === 'searchPal') closeSearch(); };
+function hl(text, q) { if (!q) return esc(text); const i = text.toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? esc(text) : esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length)); }
+function runSearch(q) {
+  q = q.trim();
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  results = q ? PRODUCTS.map(p => {
+    const hay = `${p.name} ${p.brand} ${p.cal} ${p.cat}`.toLowerCase();
+    const score = terms.reduce((s, t) => s + (hay.includes(t) ? (p.name.toLowerCase().startsWith(t) || p.brand.toLowerCase().startsWith(t) ? 3 : 1) : -99), 0);
+    return { p, score };
+  }).filter(r => r.score > 0).sort((a, b) => b.score - a.score || b.p.pop - a.p.pop).map(r => r.p).slice(0, 8)
+    : [...PRODUCTS].sort((a, b) => b.pop - a.pop).slice(0, 5);
+  sel = 0;
+  $('#searchResults').innerHTML = (q ? '' : '<div class="sr-head">Beliebt</div>') + (results.length ? results.map((p, i) => `
+    <div class="sr ${i === 0 ? 'sel' : ''}" data-sr="${p.id}">${thumb(p)}<div><div class="sr-name">${hl(p.name, terms[0])}</div><div class="sr-sub">${hl(p.brand, terms[0])} · ${hl(p.cal, terms[0])}</div></div><span class="sr-price">${chf(p.price)}</span></div>`).join('')
+    : '<div class="empty">Keine Treffer für „' + esc(q) + '“</div>');
+}
+$('#searchInput').oninput = e => runSearch(e.target.value);
+$('#searchResults').onclick = e => { const r = e.target.closest('[data-sr]'); if (r) { closeSearch(); quickView(+r.dataset.sr); } };
+$('#searchInput').onkeydown = e => {
+  const items = $$('.sr', $('#searchResults'));
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    items.forEach((x, i) => x.classList.toggle('sel', i === sel)); items[sel]?.scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter' && results[sel]) { closeSearch(); quickView(results[sel].id); }
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeSearch(); closeAll(); }
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); openSearch(); }
+});
+
+/* ---------- Kaliber-Finder ---------- */
+const FINDER = [
+  { q: 'Wofür möchtest du die Waffe einsetzen?', key: 'use', opts: [
+    ['jagd', '🦌', 'Jagd', 'Pirsch, Ansitz, Drückjagd'], ['sport', '🎯', 'Sportschiessen', 'Präzision & Wettkampf'],
+    ['ordonnanz', '✚', 'Feldschiessen', 'Obligatorisch & Tradition'], ['selbst', '🛡', 'Einstieg', 'Erste Waffe, Training'] ] },
+  { q: 'Welche Distanz ist typisch?', key: 'dist', opts: [
+    ['kurz', '25', 'bis 50 m', 'Kurzwaffe, Drückjagd'], ['mittel', '150', '50–200 m', 'Ansitz, Standard'], ['weit', '300', 'über 200 m', 'Gebirge, Langdistanz'] ] },
+  { q: 'Was ist dir wichtiger?', key: 'prio', opts: [
+    ['budget', 'CHF', 'Preis-Leistung', 'Günstige Munition'], ['leistung', '⚡', 'Leistung', 'Energie & Reserve'], ['rueckstoss', '〰', 'Wenig Rückstoss', 'Komfort & Präzision'] ] }
+];
+let fStep = 0, fAns = {};
+function recommend(a) {
+  const m = {
+    jagd: { kurz: ['9.3x62', '.30-06', '.308 Win'], mittel: ['.308 Win', '.30-06', '7x64'], weit: ['6.5 Creedmoor', '7mm Rem Mag', '.300 Win Mag'] },
+    sport: { kurz: ['.22 LR', '9mm Luger', '4.5 mm'], mittel: ['.223 Rem', '6.5 Creedmoor', '.308 Win'], weit: ['6.5 Creedmoor', '.308 Win', '7.5x55 Swiss'] },
+    ordonnanz: { kurz: ['9mm Luger', '7.65 Para', '.22 LR'], mittel: ['5.6mm GP90', '7.5x55 Swiss', '.308 Win'], weit: ['7.5x55 Swiss', '5.6mm GP90', '6.5 Creedmoor'] },
+    selbst: { kurz: ['9mm Luger', '.22 LR', '.38 Special'], mittel: ['.223 Rem', '.22 LR', '5.6mm GP90'], weit: ['.308 Win', '6.5 Creedmoor', '.223 Rem'] }
+  };
+  let list = [...m[a.use][a.dist]];
+  if (a.prio === 'rueckstoss') list.sort((x, y) => /\.22|6\.5|5\.6|\.223|4\.5/.test(y) - /\.22|6\.5|5\.6|\.223|4\.5/.test(x));
+  if (a.prio === 'leistung') list.sort((x, y) => /Mag|9\.3|\.30-06/.test(y) - /Mag|9\.3|\.30-06/.test(x));
+  if (a.prio === 'budget') list.sort((x, y) => /9mm|\.22|GP90|7\.5x55|\.308/.test(y) - /9mm|\.22|GP90|7\.5x55|\.308/.test(x));
+  return list;
+}
+function renderFinder() {
+  const steps = `<div class="steps">${FINDER.map((_, i) => `<i class="${i <= fStep ? 'on' : ''}"></i>`).join('')}</div>`;
+  if (fStep < FINDER.length) {
+    const s = FINDER[fStep];
+    $('#finderCard').innerHTML = steps + `<span class="muted small">Schritt ${fStep + 1} von ${FINDER.length}</span><h3>${s.q}</h3>
+      <div class="opts">${s.opts.map(([v, i, t, d]) => `<button class="opt" data-fv="${v}"><b>${i}</b>${t}<br><span>${d}</span></button>`).join('')}</div>
+      ${fStep ? '<button class="btn btn--ghost btn--sm" id="fBack" style="margin-top:16px">← Zurück</button>' : ''}`;
+  } else {
+    const rec = recommend(fAns);
+    const prods = PRODUCTS.filter(p => rec.includes(p.cal)).sort((a, b) => rec.indexOf(a.cal) - rec.indexOf(b.cal)).slice(0, 3);
+    $('#finderCard').innerHTML = steps + `<span class="eyebrow">Deine Empfehlung</span><h3>Diese Kaliber passen zu dir</h3>
+      <div class="rec">${rec.map((c, i) => `<div class="rec-item"><div><strong>${esc(c)}</strong><div class="small muted">${['Top-Empfehlung', 'Sehr gute Alternative', 'Ebenfalls geeignet'][i]}</div></div>${PRODUCTS.some(p => p.cal === c) ? `<button class="btn btn--ghost btn--sm" data-showcal="${esc(c)}">Produkte →</button>` : '<span class="small muted">auf Anfrage</span>'}</div>`).join('')}</div>
+      ${prods.length ? `<div class="sr-head" style="padding-left:0">Passende Produkte</div>${prods.map(p => `<div class="sr" data-qv="${p.id}">${thumb(p)}<div><div class="sr-name">${esc(p.name)}</div><div class="sr-sub">${esc(p.cal)}</div></div><span class="sr-price">${chf(p.price)}</span></div>`).join('')}` : ''}
+      <button class="btn btn--ghost btn--sm" id="fReset" style="margin-top:12px">↺ Neu starten</button>`;
+  }
+}
+$('#finderCard').addEventListener('click', e => {
+  const o = e.target.closest('[data-fv]');
+  if (o) { fAns[FINDER[fStep].key] = o.dataset.fv; fStep++; renderFinder(); }
+  if (e.target.id === 'fBack') { fStep--; renderFinder(); }
+  if (e.target.id === 'fReset') { fStep = 0; fAns = {}; renderFinder(); }
+  const sc = e.target.closest('[data-showcal]');
+  if (sc) { state.f.cat = 'all'; state.f.cal = sc.dataset.showcal; renderChips(); renderProducts(); $('#shop').scrollIntoView({ behavior: 'smooth' }); }
+});
+
+/* ---------- Services ---------- */
+const today = new Date();
+const isoDate = d => d.toISOString().slice(0, 10);
+const SERVICES = {
+  range() {
+    const slots = ['09:00', '10:00', '11:00', '13:30', '14:30', '15:30', '16:30', '17:30'];
+    openModal(`<div class="form-wrap"><span class="eyebrow">Schiessstand</span><h2>Bahn reservieren</h2>
+      <p class="muted">Wähle Distanz, Datum und Zeitfenster (60 Min.).</p>
+      <form class="form" id="rForm">
+        <label>Distanz<select id="rDist"><option value="25">25 m Kurzwaffe</option><option value="50">50 m Kleinkaliber</option><option value="100">100 m Langwaffe</option></select></label>
+        <label>Datum<input type="date" id="rDate" required min="${isoDate(today)}" value="${isoDate(new Date(today.getTime() + 864e5))}"></label>
+        <label class="full">Zeitfenster<div class="slots" id="rSlots"></div></label>
+        <label>Personen<select><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label>Mietwaffe<select><option>Nein, eigene Waffe</option><option>Ja – Pistole 9mm</option><option>Ja – Kleinkaliber .22</option></select></label>
+        <label>Name<input required autocomplete="name"></label>
+        <label>Telefon<input type="tel" required autocomplete="tel"></label>
+        <div class="full sum-row total" id="rPrice"></div>
+        <button class="btn btn--primary btn--lg full">Verbindlich reservieren</button>
+      </form></div>`);
+    let chosen = null;
+    const draw = () => {
+      const seed = $('#rDate').value + $('#rDist').value;
+      $('#rSlots').innerHTML = slots.map((s, i) => { const taken = (seed.split('').reduce((a, c) => a + c.charCodeAt(0), 0) * (i + 3)) % 5 === 0;
+        return `<button type="button" class="slot ${chosen === s ? 'on' : ''}" data-slot="${s}" ${taken ? 'disabled' : ''}>${s}</button>`; }).join('');
+      $('#rPrice').innerHTML = `<span>Preis pro Bahn</span><span>${chf({ 25: 25, 50: 30, 100: 40 }[$('#rDist').value])}</span>`;
+    };
+    $('#rDate').onchange = $('#rDist').onchange = () => { chosen = null; draw(); };
+    $('#rSlots').onclick = e => { const b = e.target.closest('[data-slot]'); if (b && !b.disabled) { chosen = b.dataset.slot; draw(); } };
+    draw();
+    $('#rForm').onsubmit = e => { e.preventDefault(); if (!chosen) return toast('Bitte Zeitfenster wählen');
+      success('Reservation bestätigt', `${new Date($('#rDate').value).toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long' })}, ${chosen} Uhr · ${$('#rDist').value} m. Bitte Ausweis mitbringen.`); };
+  },
+  smith() {
+    openModal(`<div class="form-wrap"><span class="eyebrow">Büchsenmacher</span><h2>Werkstatt-Auftrag</h2>
+      <p class="muted">Beschreibe deinen Auftrag – wir melden uns innert 24 h mit Kostenvoranschlag.</p>
+      <form class="form" id="sForm">
+        <label>Leistung<select><option>Zielfernrohr-Montage & Einschiessen</option><option>Reinigung & Service</option><option>Reparatur</option><option>Schaftanpassung</option><option>Abzug einstellen</option><option>Gewinde / Schalldämpfer</option></select></label>
+        <label>Waffe (Hersteller / Modell)<input required placeholder="z. B. Tikka T3x"></label>
+        <label class="full">Beschreibung<textarea rows="4" placeholder="Was soll gemacht werden?"></textarea></label>
+        <label>Name<input required autocomplete="name"></label>
+        <label>E-Mail<input type="email" required autocomplete="email"></label>
+        <label class="full">Abgabe<select><option>Im Laden vorbeibringen</option><option>Abholung vereinbaren</option></select></label>
+        <button class="btn btn--primary btn--lg full">Auftrag senden</button>
+      </form></div>`);
+    $('#sForm').onsubmit = e => { e.preventDefault(); success('Auftrag erhalten', 'Unser Büchsenmacher meldet sich innert 24 Stunden mit einem Kostenvoranschlag.'); };
+  },
+  trade() {
+    openModal(`<div class="form-wrap"><span class="eyebrow">Ankauf & Eintausch</span><h2>Schätzung anfragen</h2>
+      <form class="form" id="tForm">
+        <label>Art<select><option>Langwaffe</option><option>Kurzwaffe</option><option>Optik</option><option>Sammlung / Nachlass</option></select></label>
+        <label>Zustand<select><option>Neuwertig</option><option>Sehr gut</option><option>Gut</option><option>Gebraucht</option></select></label>
+        <label class="full">Hersteller / Modell / Kaliber<input required></label>
+        <label class="full">Zubehör, Baujahr, Besonderheiten<textarea rows="3"></textarea></label>
+        <label>Name<input required autocomplete="name"></label>
+        <label>E-Mail<input type="email" required autocomplete="email"></label>
+        <label class="full check"><input type="checkbox"> Wert an Neukauf anrechnen (+5 % Bonus)</label>
+        <button class="btn btn--primary btn--lg full">Schätzung anfragen</button>
+      </form></div>`);
+    $('#tForm').onsubmit = e => { e.preventDefault(); success('Anfrage gesendet', 'Du erhältst eine unverbindliche Schätzung per E-Mail.'); };
+  },
+  wes() {
+    const Q = [
+      ['Was möchtest du erwerben?', [['Kurzwaffe (Pistole/Revolver)', 'wes'], ['Repetier- / Kipplaufbüchse, Flinte', 'wes'], ['Halbautomat mit grossem Magazin (z. B. Stgw 90)', 'ab'], ['Luftdruckwaffe / Softair', 'vertrag'], ['Munition', 'mun'], ['Optik, Zubehör, Messer', 'frei']]]
+    ];
+    const DOCS = {
+      wes: ['Waffenerwerbsschein (WES) – beim kantonalen Waffenbüro beantragen', 'Kopie amtlicher Ausweis', 'Aktueller Strafregisterauszug (für den Antrag)', 'Pro WES max. 1 Waffe (Ausnahme: Erbschaft/Sammlung)'],
+      ab: ['Ausnahmebewilligung des Kantons (Art. 28c WG)', 'Nachweis Mitgliedschaft Schützenverein oder regelmässiges Schiessen', 'Nach 5 und 10 Jahren erneut nachweisen', 'Strafregisterauszug & amtlicher Ausweis'],
+      vertrag: ['Schriftlicher Vertrag (erstellen wir für dich)', 'Amtlicher Ausweis (Kopie)', 'Mindestalter 18 Jahre'],
+      mun: ['Amtlicher Ausweis', 'Nachweis Erwerbsberechtigung für die Waffe (z. B. WES-Kopie oder Waffenkarte)', 'Keine Ausweisung von Staatsangehörigen bestimmter Länder (Art. 12 WV)'],
+      frei: ['Keine Bewilligung nötig', 'Mindestalter 18 Jahre']
+    };
+    openModal(`<div class="form-wrap"><span class="eyebrow">WES-Check</span><h2>${Q[0][0]}</h2>
+      <div class="opts" style="margin-top:16px">${Q[0][1].map(([t, v]) => `<button class="opt" data-wes="${v}"><span style="color:var(--text);font-weight:600">${t}</span></button>`).join('')}</div>
+      <div id="wesOut" style="margin-top:20px"></div>
+      <p class="fine">Allgemeine Information ohne Gewähr. Massgebend sind das Waffengesetz (WG), die Waffenverordnung (WV) und die Praxis deines Wohnkantons.</p></div>`);
+    $('#modalBody').onclick = e => {
+      const b = e.target.closest('[data-wes]'); if (!b) return;
+      $$('[data-wes]').forEach(x => x.style.borderColor = x === b ? 'var(--accent)' : '');
+      const v = b.dataset.wes;
+      $('#wesOut').innerHTML = `<div class="notice ${v === 'frei' ? '' : 'notice--warn'}"><div style="margin-bottom:8px">${legalBadge(v)}</div><b>Das brauchst du:</b><ul style="margin:8px 0 0 18px">${DOCS[v].map(d => `<li>${d}</li>`).join('')}</ul></div>
+        <button class="btn btn--primary btn--sm" style="margin-top:12px" data-close data-showlegal="${v}">Passende Produkte anzeigen →</button>`;
+    };
+  }
+};
+function success(title, text) {
+  $('#modalBody').innerHTML = `<div class="success"><div class="big">✓</div><h2>${esc(title)}</h2><p class="muted">${esc(text)}</p><button class="btn btn--primary" data-close style="margin-top:20px">Schliessen</button></div>`;
+  $('#modalBody').onclick = null;
+}
+$$('[data-open]').forEach(s => s.onclick = () => { $('#modalBody').onclick = null; SERVICES[s.dataset.open](); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-showlegal]'); if (!b) return;
+  resetFilters();
+  const v = b.dataset.showlegal === 'mun' ? 'vertrag' : b.dataset.showlegal;
+  const box = $(`.legalF[value="${v}"]`); if (box) { box.checked = true; state.f.legal = [v]; }
+  renderProducts(); setTimeout(() => $('#shop').scrollIntoView({ behavior: 'smooth' }), 50);
+});
+
+/* ---------- Ballistik ---------- */
+function ballistics() {
+  const v0 = +$('#bV0').value || 800, bc = Math.max(0.1, +$('#bBC').value || 0.4),
+        zero = Math.max(25, +$('#bZero').value || 100), sight = (+$('#bSight').value || 4) / 100, g = 9.81;
+  const k = 0.000259 / bc;                           // vereinfachte Verzögerung
+  const t = x => (Math.exp(k * x) - 1) / (k * v0);   // Flugzeit bei v(x)=v0·e^(−kx)
+  const drop = x => 0.5 * g * t(x) ** 2;
+  const ang = (drop(zero) + sight) / zero;
+  const y = x => (x * ang - drop(x) - sight) * 100;  // cm relativ zur Visierlinie
+  const pts = [], max = 400;
+  for (let x = 0; x <= max; x += 5) pts.push([x, y(x)]);
+  const ys = pts.map(p => p[1]), lo = Math.min(...ys, -10), hi = Math.max(...ys, 10);
+  const W = 600, H = 300, px = x => x / max * W, py = v => H - 20 - (v - lo) / (hi - lo) * (H - 40);
+  const css = getComputedStyle(document.documentElement);
+  const line = css.getPropertyValue('--line'), acc = css.getPropertyValue('--accent'), mut = css.getPropertyValue('--muted');
+  let svg = '';
+  for (let x = 0; x <= max; x += 50) svg += `<line x1="${px(x)}" x2="${px(x)}" y1="0" y2="${H}" stroke="${line}"/><text x="${px(x) + 3}" y="${H - 4}" font-size="11" fill="${mut}" stroke="none">${x}m</text>`;
+  svg += `<line x1="0" x2="${W}" y1="${py(0)}" y2="${py(0)}" stroke="${mut}" stroke-dasharray="4 4"/>`;
+  svg += `<path d="M${pts.map(p => px(p[0]) + ',' + py(p[1])).join(' L')}" stroke="${acc}" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/>`;
+  svg += `<circle cx="${px(zero)}" cy="${py(0)}" r="5" fill="${acc}" stroke="none"/>`;
+  $('#bChart').innerHTML = svg;
+  const rows = [50, 100, 150, 200, 250, 300, 400];
+  $('#bTable').innerHTML = `<tr><th>Distanz</th>${rows.map(r => `<th>${r} m</th>`).join('')}</tr>
+    <tr><td>Treffpunkt (cm)</td>${rows.map(r => { const v = y(r); return `<td style="color:${Math.abs(v) < 4 ? 'var(--olive)' : 'inherit'}">${v > 0 ? '+' : ''}${v.toFixed(1)}</td>`; }).join('')}</tr>
+    <tr><td>V (m/s)</td>${rows.map(r => `<td>${Math.round(v0 * Math.exp(-k * r))}</td>`).join('')}</tr>
+    <tr><td>Korrektur (MRAD)</td>${rows.map(r => `<td>${(-y(r) / r * 10).toFixed(1)}</td>`).join('')}</tr>`;
+}
+$$('#ballistik input').forEach(i => i.addEventListener('input', ballistics));
+new MutationObserver(ballistics).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+/* ---------- Öffnungszeiten ---------- */
+(function openNow() {
+  const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
+  const open = (HOURS[d.getDay()] || []).some(([a, b]) => m >= a && m < b);
+  const el = $('#openNow'); el.textContent = open ? '● Jetzt geöffnet' : '● Aktuell geschlossen'; el.classList.toggle('closed', !open);
+})();
+
+/* ---------- Newsletter ---------- */
+$('#nlForm').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Danke! Dein Gutscheincode: WILLKOMMEN10'); };
+
+/* ---------- Reveal ---------- */
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .12 });
+$$('.section-head, .service, blockquote, .finder-card, .ballistic-chart, .reveal').forEach(el => { el.classList.add('reveal'); rio.observe(el); });
+
+/* ---------- Init ---------- */
+renderChips(); renderProducts(); renderFinder(); ballistics(); updateBadges();
+})();
+
+</script>
+</body>
+</html>
